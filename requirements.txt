@@ -1,0 +1,6 @@
+# Partie 1 : aucune dépendance externe.
+# Le projet n'utilise que la bibliothèque standard de Python (json, random,
+# csv, unittest, pathlib, dataclasses...).
+#
+# Les dépendances des parties suivantes (par ex. matplotlib pour la courbe
+# de température en Partie 3) seront ajoutées ici le moment venu.

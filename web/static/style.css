@@ -1,0 +1,371 @@
+/* =========================================================================
+   Sac à Dos Lab — style « Claymorphism » (doux, pédagogique)
+   Palette et choix issus du skill UI/UX Pro Max.
+   ========================================================================= */
+
+:root {
+  /* Couleurs */
+  --primary: #4F46E5;
+  --on-primary: #FFFFFF;
+  --secondary: #818CF8;
+  --accent: #EA580C;
+  --on-accent: #FFFFFF;
+  --bg: #EEF2FF;
+  --fg: #1E1B4B;
+  --card: #FFFFFF;
+  --card-fg: #1E1B4B;
+  --muted: #EBEEF8;
+  --muted-fg: #475569;
+  --border: #C7D2FE;
+  --destructive: #DC2626;
+  --success: #16A34A;
+  --ring: #4F46E5;
+
+  /* Espacements (densité standard) */
+  --space-1: 8px;
+  --space-2: 12px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+
+  /* Rayons et ombres (clay) */
+  --radius: 20px;
+  --radius-sm: 14px;
+  --radius-pill: 999px;
+  --ombre-clay: 8px 8px 20px rgba(79, 70, 229, 0.18),
+                -8px -8px 20px rgba(255, 255, 255, 0.9);
+  --ombre-douce: 0 6px 16px rgba(79, 70, 229, 0.12);
+  --ombre-pressee: inset 4px 4px 10px rgba(79, 70, 229, 0.20),
+                   inset -4px -4px 10px rgba(255, 255, 255, 0.85);
+
+  --transition: 200ms ease-out;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 16px; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.55;
+}
+
+h1, h2, h3, .titre-app {
+  font-family: "Baloo 2", "Nunito", sans-serif;
+  line-height: 1.2;
+  margin: 0 0 var(--space-2);
+}
+
+h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+h2 { font-size: 1.3rem; color: var(--primary); }
+h3 { font-size: 1.05rem; }
+
+p { margin: 0 0 var(--space-2); }
+.muted { color: var(--muted-fg); }
+
+.saut-contenu {
+  position: absolute;
+  left: -9999px;
+  background: var(--primary);
+  color: var(--on-primary);
+  padding: var(--space-2);
+  border-radius: var(--radius-sm);
+}
+.saut-contenu:focus { left: var(--space-3); top: var(--space-3); z-index: 10; }
+
+/* ---------- Barre d'application ---------- */
+.barre-app {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  padding: var(--space-3) var(--space-4);
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.marque { display: flex; align-items: center; gap: var(--space-2); }
+.logo-sac {
+  display: grid;
+  place-items: center;
+  width: 52px; height: 52px;
+  color: var(--on-primary);
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  border-radius: var(--radius-sm);
+  box-shadow: var(--ombre-clay);
+}
+.logo-sac svg { width: 28px; height: 28px; }
+.titre-app { font-size: 1.5rem; font-weight: 700; margin: 0; }
+.tagline { margin: 0; font-size: 0.9rem; color: var(--muted-fg); }
+.badge {
+  background: var(--card);
+  color: var(--primary);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 6px 14px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  box-shadow: var(--ombre-douce);
+}
+
+/* ---------- Mise en page ---------- */
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-4) var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.carte {
+  background: var(--card);
+  color: var(--card-fg);
+  border-radius: var(--radius);
+  padding: var(--space-4);
+  box-shadow: var(--ombre-clay);
+  border: 3px solid rgba(255, 255, 255, 0.6);
+}
+
+.carte-intro h1 { color: var(--fg); }
+.carte-intro em { color: var(--primary); font-style: normal; font-weight: 700; }
+
+.grille-principale {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+.grille-resultats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+@media (max-width: 860px) {
+  .grille-principale, .grille-resultats { grid-template-columns: 1fr; }
+}
+
+/* ---------- Contrôles ---------- */
+.champ {
+  display: block;
+  font-weight: 700;
+  margin: var(--space-3) 0 6px;
+  font-size: 0.95rem;
+}
+.panneau > .champ:first-of-type { margin-top: var(--space-2); }
+
+.controle {
+  width: 100%;
+  font: inherit;
+  color: var(--fg);
+  background: var(--muted);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  box-shadow: var(--ombre-pressee);
+  transition: border-color var(--transition);
+}
+.controle:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+  border-color: var(--ring);
+}
+
+.deux-colonnes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+.aide { font-size: 0.8rem; color: var(--muted-fg); margin: 6px 0 0; }
+.desc-scenario { margin: var(--space-2) 0 0; font-size: 0.9rem; }
+
+.regles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+.puce {
+  display: inline-flex;
+  flex-direction: column;
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--muted);
+  box-shadow: var(--ombre-douce);
+  min-width: 96px;
+}
+.puce-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted-fg); font-weight: 700; }
+.puce-val { font-family: "Baloo 2", sans-serif; font-size: 1.25rem; font-weight: 700; }
+.puce-poids .puce-val { color: var(--primary); }
+.puce-utilite .puce-val { color: var(--accent); }
+
+/* ---------- Boutons ---------- */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+.btn {
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 12px 20px;
+  min-height: 44px;
+  color: var(--primary);
+  background: var(--card);
+  box-shadow: var(--ombre-clay);
+  transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(1px); box-shadow: var(--ombre-pressee); }
+.btn:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+.btn-principal { background: linear-gradient(135deg, var(--accent), #f97316); color: var(--on-accent); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+/* ---------- Jauges ---------- */
+.jauges { display: flex; flex-direction: column; gap: var(--space-3); margin-bottom: var(--space-3); }
+.jauge-tete { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 6px; }
+.jauge-val { font-family: "Baloo 2", sans-serif; }
+.jauge-piste {
+  position: relative;
+  height: 20px;
+  background: var(--muted);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--ombre-pressee);
+  overflow: hidden;
+}
+.jauge-remplissage {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  width: 0;
+  transition: width 350ms ease-out, background 200ms;
+}
+.remplissage-poids { background: linear-gradient(90deg, var(--secondary), var(--primary)); }
+.remplissage-poids.deborde { background: linear-gradient(90deg, #f87171, var(--destructive)); }
+.remplissage-utilite { background: linear-gradient(90deg, #fdba74, var(--accent)); }
+.remplissage-utilite.atteinte { background: linear-gradient(90deg, #4ade80, var(--success)); }
+.jauge-marque-cible {
+  position: absolute;
+  top: -4px; bottom: -4px;
+  width: 3px;
+  background: var(--fg);
+  opacity: 0.55;
+}
+
+/* ---------- Liste d'objets ---------- */
+.liste-objets {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--space-2);
+}
+.objet {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--muted);
+  box-shadow: var(--ombre-douce);
+  border: 2px solid transparent;
+  transition: transform var(--transition), border-color var(--transition), opacity var(--transition), background var(--transition);
+}
+.objet .ico {
+  display: grid; place-items: center;
+  width: 36px; height: 36px; flex: none;
+  color: var(--primary);
+  background: var(--card);
+  border-radius: 10px;
+  box-shadow: var(--ombre-douce);
+}
+.objet .ico svg { width: 20px; height: 20px; }
+.objet-nom { font-weight: 700; font-size: 0.9rem; }
+.objet-stats { font-size: 0.78rem; color: var(--muted-fg); }
+.objet.candidat { border-color: var(--secondary); }
+.objet.pris { background: #dcfce7; border-color: var(--success); transform: translateY(-2px); }
+.objet.pris .ico { color: var(--success); }
+.objet.exclu { opacity: 0.4; }
+
+.statut {
+  margin: var(--space-3) 0 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--muted);
+  font-weight: 600;
+  min-height: 1.5em;
+}
+.statut.ok { background: #dcfce7; color: #166534; }
+.statut.ko { background: #fee2e2; color: #991b1b; }
+
+/* ---------- Résultats ---------- */
+.verdict-oui, .verdict-inconnu {
+  display: flex; align-items: center; gap: var(--space-2);
+  font-family: "Baloo 2", sans-serif; font-size: 1.6rem; font-weight: 700;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--space-2);
+}
+.verdict-oui { background: #dcfce7; color: var(--success); }
+.verdict-inconnu { background: #fef3c7; color: #b45309; }
+.detail-ligne { margin: 4px 0; }
+.detail-ligne strong { color: var(--primary); }
+
+.table-taux { width: 100%; border-collapse: collapse; margin-top: var(--space-2); }
+.table-taux th, .table-taux td { text-align: right; padding: 8px 10px; }
+.table-taux th:first-child, .table-taux td:first-child { text-align: left; }
+.table-taux thead th { color: var(--muted-fg); font-size: 0.8rem; text-transform: uppercase; }
+.table-taux tbody tr { border-top: 1px solid var(--border); }
+.table-taux .ligne-total { font-weight: 700; border-top: 2px solid var(--primary); }
+.barre-taux-piste { background: var(--muted); border-radius: var(--radius-pill); height: 12px; overflow: hidden; box-shadow: var(--ombre-pressee); }
+.barre-taux { height: 100%; background: linear-gradient(90deg, var(--secondary), var(--primary)); border-radius: var(--radius-pill); transition: width 400ms ease-out; }
+.taux-grand { font-family: "Baloo 2", sans-serif; font-size: 2.2rem; color: var(--primary); font-weight: 700; }
+
+.cadre-courbe {
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2);
+  box-shadow: var(--ombre-douce);
+}
+.cadre-courbe svg { width: 100%; height: auto; display: block; }
+
+/* ---------- Explications ---------- */
+.grille-explications {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-3);
+}
+.explication { padding: var(--space-3); border-radius: var(--radius-sm); background: var(--muted); }
+.ico-expli {
+  display: grid; place-items: center;
+  width: 44px; height: 44px; margin-bottom: var(--space-2);
+  color: var(--on-primary);
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  border-radius: 12px;
+  box-shadow: var(--ombre-douce);
+}
+.ico-expli svg { width: 24px; height: 24px; }
+.explication em { color: var(--primary); font-style: normal; font-weight: 700; }
+
+/* ---------- Pied ---------- */
+.pied {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: var(--space-4);
+  text-align: center;
+  color: var(--muted-fg);
+  font-size: 0.85rem;
+}
+
+/* ---------- Mouvement réduit ---------- */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
