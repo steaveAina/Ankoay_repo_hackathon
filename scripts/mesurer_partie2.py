@@ -1,19 +1,3 @@
-"""Partie 2 — du score au tirage (questions 5 et 6).
-
-Lance, depuis la racine du dépôt :
-
-    python scripts/mesurer_partie2.py
-
-Ce script :
-  1. Q5 : calcule les probabilités softmax du premier tirage de `cours_3`
-     (densités BRUTES, T = 0,10), vérifie qu'elles totalisent 1 et indique
-     l'objet tiré pour u = 0,60 (ordre A, B, C).
-  2. Q6 : vérifie le tirage pondéré sur une liste fixe (fréquences observées
-     vs probabilités attendues).
-  3. Q6 : mesure l'uniforme et les deux gloutons (valeur, densité) sur
-     `qualite_6` (graines 101, 202, 303 ; 300 tentatives), écrit le CSV.
-"""
-
 from __future__ import annotations
 
 import random
@@ -50,10 +34,9 @@ U_Q5 = 0.60
 
 
 def question_5() -> None:
-    """Probabilités softmax du premier tirage de cours_3 (densités brutes)."""
     instance = charger_instance_par_nom("cours_3")
-    scores = qualite_densite(instance)              # densités BRUTES (non normalisées)
-    candidats = list(range(instance.nombre_objets))  # sac vide : A, B, C tous admissibles
+    scores = qualite_densite(instance)           
+    candidats = list(range(instance.nombre_objets))
     probabilites = distribution_softmax(candidats, scores, TEMPERATURE_Q5)
     noms = instance.noms or [str(i) for i in candidats]
 
@@ -71,7 +54,6 @@ def question_5() -> None:
 
 
 def question_6_verification(nb_tirages: int = 100_000, graine: int = 101) -> None:
-    """Fréquences observées du tirage pondéré vs probabilités attendues (Q5)."""
     instance = charger_instance_par_nom("cours_3")
     scores = qualite_densite(instance)
     candidats = list(range(instance.nombre_objets))
@@ -92,7 +74,6 @@ def question_6_verification(nb_tirages: int = 100_000, graine: int = 101) -> Non
 
 
 def question_6_mesures() -> None:
-    """Uniforme et deux gloutons sur qualite_6, CSV à l'appui."""
     instance = charger_instance_par_nom("qualite_6")
 
     reglages = [

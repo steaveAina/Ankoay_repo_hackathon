@@ -1,18 +1,3 @@
-"""Paquet du projet « Sac à dos 0-1 » (ISPM, M1 algorithmique avancée).
-
-Partie 1 : validation, tirage uniforme, tentative et solveur à budget.
-
-Architecture volontairement modulaire pour rester extensible aux parties
-suivantes (glouton, softmax, programmation dynamique) sans réécrire le cœur :
-
-    - instance   : lecture des instances JSON officielles (champ `optimum` ignoré)
-    - validation : fonction `valider`
-    - tirage     : fonction `choisir` (tirage uniforme ; extensible aux autres règles)
-    - tentative  : construction d'une tentative et objet `Temoin`
-    - solveur    : solveur à budget renvoyant OUI / INCONNU
-    - mesures    : protocole reproductible et export CSV
-"""
-
 from .instance import Instance, charger_instance, charger_toutes_les_instances
 from .validation import valider
 from .tirage import choisir
